@@ -6,9 +6,7 @@
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-compatible-6f42c1)](https://modelcontextprotocol.io)
-<!-- PyPI badge: enable after the first release
 [![PyPI](https://img.shields.io/badge/pypi-paper--radar--mcp-blue)](https://pypi.org/project/paper-radar-mcp/)
--->
 
 A literature radar for an MCP-capable agent (Claude Desktop, Claude Code, Cursor, …):
 **what is new on bioRxiv**, **what arXiv posted about protein models**, **what PubMed indexed
@@ -35,7 +33,7 @@ No API keys, no scraping. Three free public APIs, one server.
 ## Quick start
 
 ```bash
-# Run without installing (once released)
+# Run without installing
 uvx paper-radar-mcp
 
 # or install it into a project
@@ -73,6 +71,75 @@ are happier with a polite client; the server sends a descriptive User-Agent eith
 ```bash
 claude mcp add papers -- uvx paper-radar-mcp
 ```
+
+### Antigravity CLI (`agy`)
+
+Global `~/.gemini/config/mcp_config.json` (or `.agents/mcp_config.json` for one workspace):
+
+```json
+{
+  "mcpServers": {
+    "papers": {
+      "command": "uvx",
+      "args": ["paper-radar-mcp"],
+      "env": {
+        "NCBI_EMAIL": "you@example.com"
+      }
+    }
+  }
+}
+```
+
+`env` can be left out entirely — `NCBI_EMAIL` is optional here too.
+
+### Codex CLI (`codex`)
+
+`~/.codex/config.toml` (global) or `.codex/config.toml` (project):
+
+```toml
+[mcp_servers.papers]
+command = "uvx"
+args = ["paper-radar-mcp"]
+
+[mcp_servers.papers.env]
+NCBI_EMAIL = "you@example.com"
+```
+
+The same entry from the shell:
+
+```bash
+codex mcp add papers --env NCBI_EMAIL=you@example.com -- uvx paper-radar-mcp
+```
+
+### OpenCode CLI (`opencode`)
+
+```bash
+opencode mcp add papers --env NCBI_EMAIL=you@example.com -- uvx paper-radar-mcp
+```
+
+or by hand in `~/.config/opencode/opencode.jsonc` (or the project's `opencode.jsonc`):
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "papers": {
+        "type": "local",
+        "command": ["uvx", "paper-radar-mcp"],
+        "environment": {
+          "NCBI_EMAIL": "{env:NCBI_EMAIL}"
+        }
+      }
+    }
+  }
+}
+```
+
+`{env:NCBI_EMAIL}` is read from the environment OpenCode starts in, so export the address
+before launching it. With `opencode mcp add`, add `--global` to write the global config
+instead of the project one.
+
 
 ---
 
